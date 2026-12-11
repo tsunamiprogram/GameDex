@@ -85,6 +85,6 @@ python main.py
 
 ## Autor
 
-**Brayan González** — Desarrollo de Interfaces (2.º DAM), IES Matemático Puig Adam.
+**Brayan González** — Desarrollo de Interfaces (2.º DAM - Desarrollo Aplicaciones Multiplataformas ), IES Matemático Puig Adam.
 
 GitHub: https://github.com/tsunamiprogram
