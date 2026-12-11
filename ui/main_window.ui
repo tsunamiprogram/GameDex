@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>870</width>
+        <height>600</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>760</width>
+        <height>520</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>GameDex — Biblioteca de videojuegos</string>
+    </property>
+    <property name="windowIcon">
+      <iconset resource="../recursos/recursos.qrc">
+        <normaloff>:/iconos/app.png</normaloff>:/iconos/app.png</iconset>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QGridLayout" name="gridLayout">
+        <item row="0" column="1">
+          <widget class="QListWidget" name="sidebar">
+            <property name="minimumSize">
+              <size>
+                <width>180</width>
+                <height>0</height>
+              </size>
+            </property>
+            <property name="maximumSize">
+              <size>
+                <width>200</width>
+                <height>16777215</height>
+              </size>
+            </property>
+            <property name="accessibleName">
+              <string>Navegación principal</string>
+            </property>
+            <property name="currentRow">
+              <number>0</number>
+            </property>
+            <item>
+              <property name="text">
+                <string>Catálogo</string>
+              </property>
+            </item>
+            <item>
+              <property name="text">
+                <string>Estadísticas</string>
+              </property>
+            </item>
+          </widget>
+        </item>
+        <item row="0" column="0">
+          <widget class="QStackedWidget" name="stackedWidget">
+            <property name="currentIndex">
+              <number>0</number>
+            </property>
+            <widget class="QWidget" name="paginaCatalogo">
+              <layout class="QVBoxLayout" name="verticalLayout">
+                <item>
+                  <widget class="QLabel" name="titulo">
+                    <property name="text">
+                      <string>Biblioteca GameDex</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <layout class="QHBoxLayout" name="horizontalLayout_2">
+                    <item>
+                      <widget class="QLineEdit" name="buscador">
+                        <property name="toolTip">
+                          <string>Escribe para filtrar los juegos por título</string>
+                        </property>
+                        <property name="accessibleName">
+                          <string>Buscar por título</string>
+                        </property>
+                        <property name="placeholderText">
+                          <string>Buscar por título…</string>
+                        </property>
+                        <property name="clearButtonEnabled">
+                          <bool>true</bool>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="etiquetaPlataforma">
+                        <property name="text">
+                          <string>&amp;Plataforma:</string>
+                        </property>
+                        <property name="buddy">
+                          <cstring>filtroPlataforma</cstring>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QComboBox" name="filtroPlataforma">
+                        <property name="accessibleName">
+                          <string>Filtrar por plataforma</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="etiquetaGenero">
+                        <property name="text">
+                          <string>&amp;Género:</string>
+                        </property>
+                        <property name="buddy">
+                          <cstring>filtroGenero</cstring>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QComboBox" name="filtroGenero">
+                        <property name="accessibleName">
+                          <string>Filtrar por género</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="limpiar">
+                        <property name="toolTip">
+                          <string>Quita la búsqueda y los filtros</string>
+                        </property>
+                        <property name="text">
+                          <string>&amp;Limpiar</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <spacer name="horizontalSpacer_2">
+                        <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                          <size>
+                            <width>40</width>
+                            <height>20</height>
+                          </size>
+                        </property>
+                      </spacer>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="anadir">
+                        <property name="toolTip">
+                          <string>Añade un videojuego nuevo (Ctrl+N)</string>
+                        </property>
+                        <property name="text">
+                          <string>+ &amp;Añadir juego</string>
+                        </property>
+                        <property name="icon">
+                          <iconset resource="../recursos/recursos.qrc">
+                            <normaloff>:/iconos/aniadir.png</normaloff>:/iconos/aniadir.png</iconset>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </item>
+                <item>
+                  <widget class="QLabel" name="cjuegos">
+                    <property name="text">
+                      <string>0 juegos</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QScrollArea" name="scrollTarjetas">
+                    <property name="accessibleName">
+                      <string>Catálogo de videojuegos</string>
+                    </property>
+                    <property name="horizontalScrollBarPolicy">
+                      <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+                    </property>
+                    <property name="widgetResizable">
+                      <bool>true</bool>
+                    </property>
+                    <widget class="QWidget" name="contenedorTarjetas">
+                      <property name="geometry">
+                        <rect>
+                          <x>0</x>
+                          <y>0</y>
+                          <width>644</width>
+                          <height>428</height>
+                        </rect>
+                      </property>
+                      <layout class="QGridLayout" name="gridTarjetas">
+                        <property name="spacing">
+                          <number>16</number>
+                        </property>
+                      </layout>
+                    </widget>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+            <widget class="QWidget" name="paginaEstadisticas">
+              <layout class="QVBoxLayout" name="verticalLayout_2">
+                <item>
+                  <widget class="QLabel" name="starTitle">
+                    <property name="text">
+                      <string>Estadísticas</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QLabel" name="startTotal">
+                    <property name="text">
+                      <string>Total de juegos: 0</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <layout class="QHBoxLayout" name="horizontalLayout_5">
+                    <item>
+                      <widget class="QGroupBox" name="grupoPlataforma">
+                        <property name="title">
+                          <string>Juegos por plataforma</string>
+                        </property>
+                        <layout class="QVBoxLayout" name="layoutPlataforma"/>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QGroupBox" name="grupoGenero">
+                        <property name="title">
+                          <string>Juegos por género</string>
+                        </property>
+                        <layout class="QVBoxLayout" name="layoutGenero"/>
+                      </widget>
+                    </item>
+                  </layout>
+                </item>
+                <item>
+                  <spacer name="verticalSpacer">
+                    <property name="orientation">
+                      <enum>Qt::Orientation::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                      <size>
+                        <width>20</width>
+                        <height>40</height>
+                      </size>
+                    </property>
+                  </spacer>
+                </item>
+              </layout>
+            </widget>
+          </widget>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QMenuBar" name="menubar">
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>870</width>
+          <height>33</height>
+        </rect>
+      </property>
+      <widget class="QMenu" name="menuJuegos">
+        <property name="title">
+          <string>&amp;Juegos</string>
+        </property>
+        <addaction name="actionNuevo_Juego"/>
+        <addaction name="actionExportar_CSV"/>
+        <addaction name="actionExportar_JSON"/>
+        <addaction name="separator"/>
+        <addaction name="actionSalir"/>
+      </widget>
+      <widget class="QMenu" name="menuVer">
+        <property name="title">
+          <string>&amp;Ver</string>
+        </property>
+        <addaction name="actionCatalogo"/>
+        <addaction name="actionEstadisticas"/>
+        <addaction name="separator"/>
+        <addaction name="actionTema_Claro"/>
+        <addaction name="actionTema_Oscuro"/>
+      </widget>
+      <widget class="QMenu" name="menuAyuda">
+        <property name="title">
+          <string>A&amp;yuda</string>
+        </property>
+        <addaction name="actionAcerca_de_GameDex"/>
+      </widget>
+      <addaction name="menuJuegos"/>
+      <addaction name="menuVer"/>
+      <addaction name="menuAyuda"/>
+    </widget>
+    <widget class="QStatusBar" name="statusbar"/>
+    <action name="actionNuevo_Juego">
+      <property name="icon">
+        <iconset resource="../recursos/recursos.qrc">
+          <normaloff>:/iconos/aniadir.png</normaloff>:/iconos/aniadir.png</iconset>
+      </property>
+      <property name="text">
+        <string>&amp;Nuevo juego…</string>
+      </property>
+      <property name="shortcut">
+        <string>Ctrl+N</string>
+      </property>
+    </action>
+    <action name="actionExportar_CSV">
+      <property name="icon">
+        <iconset resource="../recursos/recursos.qrc">
+          <normaloff>:/iconos/csv.png</normaloff>:/iconos/csv.png</iconset>
+      </property>
+      <property name="text">
+        <string>Exportar a &amp;CSV…</string>
+      </property>
+    </action>
+    <action name="actionExportar_JSON">
+      <property name="icon">
+        <iconset resource="../recursos/recursos.qrc">
+          <normaloff>:/iconos/json.png</normaloff>:/iconos/json.png</iconset>
+      </property>
+      <property name="text">
+        <string>Exportar a &amp;JSON…</string>
+      </property>
+    </action>
+    <action name="actionTema_Claro">
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+      <property name="icon">
+        <iconset resource="../recursos/recursos.qrc">
+          <normaloff>:/iconos/claro.png</normaloff>:/iconos/claro.png</iconset>
+      </property>
+      <property name="text">
+        <string>Tema c&amp;laro</string>
+      </property>
+    </action>
+    <action name="actionTema_Oscuro">
+      <property name="checkable">
+        <bool>true</bool>
+      </property>
+      <property name="icon">
+        <iconset resource="../recursos/recursos.qrc">
+          <normaloff>:/iconos/oscuro.png</normaloff>:/iconos/oscuro.png</iconset>
+      </property>
+      <property name="text">
+        <string>Tema &amp;oscuro</string>
+      </property>
+    </action>
+    <action name="actionEstadisticas">
+      <property name="text">
+        <string>&amp;Estadísticas</string>
+      </property>
+      <property name="shortcut">
+        <string>Ctrl+2</string>
+      </property>
+    </action>
+    <action name="actionCatalogo">
+      <property name="text">
+        <string>&amp;Catálogo</string>
+      </property>
+      <property name="shortcut">
+        <string>Ctrl+1</string>
+      </property>
+    </action>
+    <action name="actionAcerca_de_GameDex">
+      <property name="text">
+        <string>&amp;Acerca de GameDex</string>
+      </property>
+    </action>
+    <action name="actionSalir">
+      <property name="icon">
+        <iconset resource="../recursos/recursos.qrc">
+          <normaloff>:/iconos/salir.png</normaloff>:/iconos/salir.png</iconset>
+      </property>
+      <property name="text">
+        <string>&amp;Salir</string>
+      </property>
+      <property name="shortcut">
+        <string>Ctrl+Q</string>
+      </property>
+    </action>
+  </widget>
+  <tabstops>
+    <tabstop>sidebar</tabstop>
+    <tabstop>buscador</tabstop>
+    <tabstop>filtroPlataforma</tabstop>
+    <tabstop>filtroGenero</tabstop>
+    <tabstop>limpiar</tabstop>
+    <tabstop>anadir</tabstop>
+    <tabstop>scrollTarjetas</tabstop>
+  </tabstops>
+  <resources>
+    <include location="../recursos/recursos.qrc"/>
+  </resources>
+  <connections/>
+</ui>

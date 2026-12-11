@@ -1,0 +1,14 @@
+<RCC>
+  <qresource prefix="iconos">
+    <file>iconos/aniadir.png</file>
+    <file>iconos/app.png</file>
+    <file>iconos/claro.png</file>
+    <file>iconos/csv.png</file>
+    <file>iconos/flecha.png</file>
+    <file>iconos/flecha_arriba.png</file>
+    <file>iconos/json.png</file>
+    <file>iconos/login.png</file>
+    <file>iconos/oscuro.png</file>
+    <file>iconos/salir.png</file>
+  </qresource>
+</RCC>
